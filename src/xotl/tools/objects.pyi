@@ -19,7 +19,9 @@ from typing import (
     overload,
 )
 
-from typing_extensions import Generic, Protocol
+from functools import cached_property
+
+from typing_extensions import Generic, Protocol, deprecated
 from xotl.tools.symbols import Unset
 
 # def adapt_exception(value: Optional[Union[Tuple[Type[KeyError], str], str, int]], **kwargs) -> Optional[KeyError]: ...
@@ -28,7 +30,8 @@ Setter = Callable[[Any], Callable[[str, Any], None]]
 
 def dict_merge(*dicts: Dict, **others) -> Dict: ...
 def extract_attrs(obj: Any, *names: str, default: Any = ...) -> Tuple[Any, ...]: ...
-def fulldir(obj: Dict[Any, Any]) -> Set[str]: ...
+@deprecated("xotl.tools.objects.fulldir is deprecated; use dir() instead.")
+def fulldir(obj: Any) -> Set[str]: ...
 def get_first_of(
     source: Any, *keys: str, default: Any = ..., pred: Callable[[Any], bool] = ...
 ) -> Optional[Any]: ...
@@ -42,6 +45,7 @@ def traverse(
     sep: str = ".",
     getter: Optional[Getter] = None,
 ) -> Any: ...
+@deprecated("xotl.tools.objects.import_object is deprecated; use pkgutil.resolve_name instead.")
 def import_object(
     name: Union[object, str],
     package: str = ...,
@@ -85,7 +89,40 @@ class classproperty(Generic[_R_co]):
     def __init__(self, method: Callable[[Any], _R_co]) -> None: ...
     def __get__(self, instance: Any, cls: Optional[type] = ...) -> _R_co: ...
 
-memoized_property = property
+@deprecated(
+    "xotl.tools.objects.memoized_property is deprecated; use functools.cached_property instead."
+)
+class memoized_property(cached_property[_R_co]):
+    def __init__(self, func: Callable[[Any], _R_co], doc: Optional[str] = None) -> None: ...
+    def reset(self, instance: Any) -> None: ...
+
+@deprecated(
+    "xotl.tools.objects.get_method_function is deprecated; use inspect.getattr_static instead."
+)
+def get_method_function(cls: Any, method_name: str) -> Optional[Callable[..., Any]]: ...
+@deprecated("xotl.tools.objects.build_documentation is deprecated; use inspect.getdoc instead.")
+def build_documentation(
+    cls: type, get_doc: Optional[Callable[[type], Optional[str]]] = None, deep: int = 1
+) -> str: ...
+@deprecated("xotl.tools.objects.fix_class_documentation is deprecated; use inspect.getdoc instead.")
+def fix_class_documentation(
+    cls: type,
+    ignore: Optional[Sequence[str]] = None,
+    min_length: int = 10,
+    deep: int = 1,
+    default: Any = None,
+) -> None: ...
+@deprecated(
+    "xotl.tools.objects.fix_method_documentation is deprecated; use inspect.getdoc instead."
+)
+def fix_method_documentation(
+    cls: type,
+    method_name: str,
+    ignore: Optional[Sequence[str]] = None,
+    min_length: int = 10,
+    deep: int = 1,
+    default: Any = None,
+) -> None: ...
 
 T = TypeVar("T", bound=type)
 

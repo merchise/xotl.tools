@@ -96,13 +96,15 @@ def moduleproperty(getter, setter=None, deleter=None, doc=None, base=property):
     module, and the property is injected to the custom module's class.
 
     The parameter `base` serves the purpose of changing the base for the
-    property.  For instance, this allows you to have `memoized_properties
-    <xotl.tools.objects.memoized_property>`:func: at the module-level::
+    property.  For instance, this allows you to have a
+    `functools.cached_property`:class: at the module-level::
 
         def memoized(self):
             return self
-        memoized = moduleproperty(memoized, base=memoized_property)
+        memoized = moduleproperty(memoized, base=cached_property)
 
+    The `base` is called with the getter as its only positional argument, and
+    with the keyword argument ``doc`` only if `doc` is not None.
 
     .. versionadded:: 1.6.1 Added the `base` parameter.
 
@@ -127,7 +129,8 @@ def moduleproperty(getter, setter=None, deleter=None, doc=None, base=property):
                 setattr(cls, _name or func.__name__, result)
                 return result
 
-    result = prop(getter, doc=doc)
+    # Bases such as `functools.cached_property` don't accept `doc`.
+    result = prop(getter) if doc is None else prop(getter, doc=doc)
     name = getter.__name__
     setattr(cls, getter.__name__, result)
     set_name = getattr(result, "__set_name__", None)

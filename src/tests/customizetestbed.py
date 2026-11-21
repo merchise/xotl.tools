@@ -7,8 +7,9 @@
 # This is free software; you can do what the LICENCE file allows you to.
 #
 
+from functools import cached_property
+
 from xotl.tools.modules import moduleproperty
-from xotl.tools.objects import memoized_property
 
 
 @moduleproperty
@@ -54,7 +55,7 @@ def memoized(self):
     return self
 
 
-memoized = moduleproperty(memoized, base=memoized_property)
+memoized = moduleproperty(memoized, base=cached_property)
 
 try:
 
@@ -66,4 +67,4 @@ try:
 except AttributeError:
     pass  # Ok
 else:
-    raise AssertionError("module-level memoized_property should be read-only")
+    raise AssertionError("module-level cached_property should be read-only")

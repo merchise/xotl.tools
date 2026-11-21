@@ -50,6 +50,9 @@
   ``invalid`` and ``valid``.  Unknown keywords, excess positional arguments, and duplicate arguments
   now raise ``TypeError`` instead of being silently accepted.
 
+- `~xotl.tools.modules.moduleproperty`:func: passes ``doc`` to its ``base`` only when given, so
+  that bases such as `functools.cached_property`:class: can be used.
+
 .. rubric:: Deprecations
 
 - Deprecate the entire `xotl.tools.clipping`:mod: module for removal in 4.0.0, including ``crop``,
@@ -67,3 +70,10 @@
   Prefer ordinary values, ``None`` or `xotl.tools.symbols.Unset`:obj: for absence, and exceptions
   for failures.  Compare ``Unset`` by identity rather than truthiness or equality.
   Existing wrapping behavior and singleton identities are retained for compatibility.
+
+- Deprecate `xotl.tools.objects`:mod: helpers superseded by the standard library:
+  ``memoized_property`` (use `functools.cached_property`:class:), ``import_object`` (use
+  `pkgutil.resolve_name`:func:), ``fulldir`` (use `dir`:func:), ``get_method_function`` (use
+  `inspect.getattr_static`:func:), and ``fix_class_documentation``, ``fix_method_documentation``
+  and ``build_documentation`` (use `inspect.getdoc`:func:).  Their existing behavior is
+  retained.  See the `xotl.tools.objects`:mod: migration guidance for the differences.
