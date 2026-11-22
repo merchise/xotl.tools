@@ -18,6 +18,8 @@ import collections as _stdlib
 from collections.abc import Container, Iterable, Mapping, MutableMapping, MutableSet, Set, Sized
 from reprlib import recursive_repr
 
+from typing_extensions import deprecated
+
 from xotl.tools.objects import SafeDataItem as safe
 from xotl.tools.symbols import Unset
 
@@ -1480,6 +1482,7 @@ class PascalSet(metaclass=MetaSet):
         return TypeError(msg % (value, vname, cls_name))
 
     @classmethod
+    @deprecated("_prime_numbers_until is deprecated without replacement.")
     def _prime_numbers_until(cls, limit):
         """This is totally a funny test method."""
         res = cls[2:limit]
@@ -1971,6 +1974,7 @@ class BitPascalSet(metaclass=MetaSet):
         return TypeError(msg % (value, vname, cls_name))
 
     @classmethod
+    @deprecated("_prime_numbers_until is deprecated without replacement.")
     def _prime_numbers_until(cls, limit):
         """This is totally a funny test method."""
         res = cls[2:limit]

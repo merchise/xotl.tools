@@ -7,7 +7,21 @@
 # This is free software; you can do what the LICENCE file allows you to.
 #
 
-"""Integer encoding and decoding in different bases."""
+"""Integer encoding and decoding in different bases.
+
+.. deprecated:: 3.6.0
+   This entire module is deprecated, including ``int2str``, ``str2int``, ``B32``, ``B64`` and
+   their base class.  Use `int`:func: and `format`:func: for numeric bases, and the `uuid`:mod:
+   module or plain integers for references and unique names.  No removal version is promised.
+
+"""
+
+from typing_extensions import deprecated
+
+_DEPRECATION_MESSAGE = (
+    "xotl.tools.bases is deprecated; use int() and format() for numeric bases, "
+    "and uuid or plain integers for references."
+)
 
 _DEFAULT_TABLE = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 
@@ -38,6 +52,7 @@ def _check_base(base):
     return base, table
 
 
+@deprecated(_DEPRECATION_MESSAGE)
 def int2str(number, base=_DEFAULT_BASE):
     """Return the string representation of an integer using a base.
 
@@ -59,6 +74,10 @@ def int2str(number, base=_DEFAULT_BASE):
       '10011110111101011110'
 
     """
+    return _int2str(number, base)
+
+
+def _int2str(number, base=_DEFAULT_BASE):
     base, table = _check_base(base)
     sign = "" if number >= 0 else "-"
     number = abs(number)
@@ -69,6 +88,7 @@ def int2str(number, base=_DEFAULT_BASE):
     return str(sign + res)
 
 
+@deprecated(_DEPRECATION_MESSAGE)
 def str2int(src, base=_DEFAULT_BASE):
     """Return the integer decoded from a string representation using a base.
 
@@ -93,6 +113,10 @@ def str2int(src, base=_DEFAULT_BASE):
       True
 
     """
+    return _str2int(src, base)
+
+
+def _str2int(src, base=_DEFAULT_BASE):
     base, table = _check_base(base)
     if src.startswith("-"):
         sign = -1
@@ -118,17 +142,19 @@ class BaseConvertor:
     """
 
     @classmethod
+    @deprecated(_DEPRECATION_MESSAGE)
     def inttobase(cls, num):
         """Converts an integer to a base representation using the class' table."""
-        return int2str(num, base=cls.table)
+        return _int2str(num, base=cls.table)
 
     @classmethod
+    @deprecated(_DEPRECATION_MESSAGE)
     def basetoint(cls, istr):
         """Converts a base representation to a integer using the class' table."""
         table = cls.table
         if cls.case_insensitive:
             table = table.lower()
-        return str2int(istr, base=table)
+        return _str2int(istr, base=table)
 
 
 class B32(BaseConvertor):

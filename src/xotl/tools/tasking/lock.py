@@ -48,12 +48,18 @@ more information.
 If other lock mechanisms are going to be implementing, for example using
 threading, this is the place.
 
+.. deprecated:: 3.6.0
+   This entire module is deprecated without replacement.  No removal version is promised.
+
 """
+
+from typing_extensions import deprecated
 
 from xotl.tools.modules import moduleproperty
 
 
 @moduleproperty
+@deprecated("xotl.tools.tasking.lock is deprecated without replacement.")
 def context_lock(self):
     """Allocate a lock based on xotl.tools execution contexts."""
     from xotl.tools.objects import classproperty

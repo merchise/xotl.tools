@@ -19,6 +19,8 @@ import sys
 from os import makedirs
 from re import compile as _rcompile
 
+from typing_extensions import deprecated
+
 re_magic = _rcompile("[*?[]")
 has_magic = lambda s: re_magic.search(s) is not None
 
@@ -102,6 +104,7 @@ _REGEX_DEFAULT_ALLFILES = _rcompile(
 )
 
 
+@deprecated("xotl.tools.fs.iter_dict_files is deprecated without replacement.")
 def iter_dict_files(top=".", regex=None, wrong=None, followlinks=False):
     """
     Iterate filenames recursively.
@@ -206,6 +209,7 @@ def rmdirs(
             os.rmdir(path)
 
 
+@deprecated("xotl.tools.fs.regex_rename is deprecated without replacement.")
 def regex_rename(top, pattern, repl, maxdepth=None):
     """Rename files recursively using regular expressions substitution.
 
@@ -245,6 +249,7 @@ filter_not_hidden = lambda path, _st: (path[0] != ".") and ("/." not in path)
 filter_false = lambda path, stat_info: False
 
 
+@deprecated("xotl.tools.fs.get_regex_filter is deprecated without replacement.")
 def get_regex_filter(regex):
     """Return a filter for "walk" based on a regular expression."""
     if isinstance(regex, str):
@@ -256,6 +261,7 @@ def get_regex_filter(regex):
     return _filter
 
 
+@deprecated("xotl.tools.fs.get_wildcard_filter is deprecated without replacement.")
 def get_wildcard_filter(pattern):
     """Return a filter for "walk" based on a wildcard pattern a la fnmatch."""
     regex = _get_regex(pattern)
@@ -266,6 +272,7 @@ def get_wildcard_filter(pattern):
     return _filter
 
 
+@deprecated("xotl.tools.fs.get_mime_filter is deprecated without replacement.")
 def get_mime_filter(mime_start):
     import mimetypes
 
@@ -276,6 +283,7 @@ def get_mime_filter(mime_start):
     return _filter
 
 
+@deprecated("xotl.tools.fs.nice_size is deprecated without replacement.")
 def nice_size(size):
     """Formats `size` to a nice human-friendly format by appending one of `Kilo`,
     `Mega`, `Giga`, `Tera`, `Peta`, or `Eta` suffix.
@@ -310,12 +318,14 @@ def lstat(path):
         return None
 
 
+@deprecated("xotl.tools.fs.set_stat is deprecated without replacement.")
 def set_stat(fname, stat_info):
     os.chmod(fname, stat_info.st_mode)
     os.chown(fname, stat_info.st_uid, stat_info.st_gid)
     os.utime(fname, (stat_info.st_atime, stat_info.st_mtime))
 
 
+@deprecated("xotl.tools.fs.read_file is deprecated; use pathlib.Path.read_text instead.")
 def read_file(path):
     """Read a full file content and return an string."""
     try:
