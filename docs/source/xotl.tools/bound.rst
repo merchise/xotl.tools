@@ -83,15 +83,15 @@ exhausted.
 Included boundary conditions
 ============================
 
-.. autofunction:: timed(maxtime)
+.. autofunction:: timed(maxtime: timedelta | float)
 
-.. autofunction:: times(n)
+.. autofunction:: times(n: int)
 
 .. autofunction:: accumulated(mass, *attrs, initial=0)
 
 .. autofunction:: pred(func, skipargs=True)
 
-.. autofunction:: until_errors(*errors)
+.. autofunction:: until_errors(error: type[Exception], *errors: type[Exception], on_error: Callable[[], None] | None = None)
 
 .. autofunction:: until(*, maxtime=None, times=None, pred=None, skipargs=True, errors=None, accumulate=None, path=None, initial=0)
 

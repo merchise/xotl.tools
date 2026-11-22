@@ -57,6 +57,11 @@
   accepts ``fset``, ``fdel`` and ``doc``, and type checkers accept assigning and deleting it through
   instances.
 
+- `xotl.tools.bound`:mod: is now typed: type checkers see the parameters of each boundary
+  definition, and a bounded function keeps the parameters and yield type of the function it
+  bounds.  `~xotl.tools.bound.until_errors`:func: now declares its first exception as the required
+  parameter ``error`` and ``on_error`` as keyword-only; the calls it accepts are unchanged.
+
 .. rubric:: Deprecations
 
 - Deprecate the entire `xotl.tools.clipping`:mod: module for removal in 4.0.0, including ``crop``,

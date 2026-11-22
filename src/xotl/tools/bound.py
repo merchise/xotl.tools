@@ -9,10 +9,17 @@
 
 """Helpers for bounded execution of co-routines."""
 
+from collections.abc import Callable
+from datetime import datetime, timedelta
 from functools import wraps
 from types import FunctionType, GeneratorType
+from typing import Generic, ParamSpec, TypeVar
 
 from typing_extensions import deprecated
+
+_P = ParamSpec("_P")
+_DP = ParamSpec("_DP")
+_T = TypeVar("_T")
 
 
 class BoundedType(type):
@@ -21,7 +28,7 @@ class BoundedType(type):
     pass
 
 
-class Bounded(metaclass=BoundedType):
+class Bounded(Generic[_P, _T], metaclass=BoundedType):
     """The bounded function.
 
     This is the result of applying a `boundary definition` to an `unbounded
@@ -55,7 +62,7 @@ class Bounded(metaclass=BoundedType):
         raise NotImplementedError()
 
 
-class BoundaryCondition:
+class BoundaryCondition(Generic[_DP]):
     """Embodies the boundary protocol.
 
     The `definition` argument must a function that implements a `boundary
@@ -273,7 +280,7 @@ boundary.__name__ = boundary.__qualname__ = "boundary"
 
 
 @boundary
-def timed(maxtime):
+def timed(maxtime: timedelta | float):
     """Becomes True after a given amount of time.
 
     The bounded generator will be allowed to yields values until the `maxtime`
@@ -302,8 +309,6 @@ def timed(maxtime):
     ``timedelta(seconds=maxtime)``.
 
     """
-    from datetime import datetime, timedelta
-
     if isinstance(maxtime, timedelta):
         bound = maxtime
     else:
@@ -316,7 +321,7 @@ def timed(maxtime):
 
 
 @boundary
-def times(n):
+def times(n: int):
     """Becomes True after a given after the `nth` item have been produced.
 
     Example:
@@ -409,11 +414,14 @@ def pred(func, skipargs=True):
     yield True
 
 
-def until_errors(*errors, **kwargs):
+def until_errors(
+    error: type[Exception],
+    *errors: type[Exception],
+    on_error: Callable[[], None] | None = None,
+):
     """Becomes True after any of `errors` has been raised.
 
-    Any other exceptions (except GeneratorExit) is propagated.  You must pass
-    at least an error.
+    Any other exceptions (except GeneratorExit) is propagated.
 
     Normally this will allow some possibly long jobs to be interrupted
     (SoftTimeLimitException in celery task, for instance) but leave some time
@@ -430,16 +438,15 @@ def until_errors(*errors, **kwargs):
 
     .. versionchanged:: 1.7.5 Added the keyword argument `on_error`.
 
+    .. versionchanged:: 3.6.0 The first exception is the required parameter `error`, and
+       `on_error` is a keyword-only parameter.
+
     """
-    if not errors:
-        raise TypeError("catch must be called with at least an exception")
-    elif any(not issubclass(e, Exception) for e in errors):
+    errors = (error, *errors)
+    if any(not issubclass(e, Exception) for e in errors):
         raise TypeError("catch must be called only with subclasses of Exception")
     if any(issubclass(e, GeneratorExit) for e in errors):
         raise TypeError("You cannot catch GeneratorExit")
-    on_error = kwargs.pop("on_error", None)
-    if kwargs:
-        raise TypeError("Invalid keyword arguments: %s" % ", ".join(kwargs))
 
     @boundary(errors=errors)
     def _catch():
