@@ -77,3 +77,8 @@
   `inspect.getattr_static`:func:), and ``fix_class_documentation``, ``fix_method_documentation``
   and ``build_documentation`` (use `inspect.getdoc`:func:).  Their existing behavior is
   retained.  See the `xotl.tools.objects`:mod: migration guidance for the differences.
+
+- Deprecate the entire `xotl.tools.future.threading`:mod: module, including ``async_call`` and
+  ``sync_call``.  Prefer `asyncio`:mod: with ``async``/``await``, and `concurrent.futures`:mod: to
+  run blocking functions in threads.  Existing behavior is retained.  See the
+  `xotl.tools.future.threading`:mod: migration guidance for the differences.
