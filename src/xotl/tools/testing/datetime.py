@@ -128,4 +128,4 @@ def datetimespans(draw, dates=None, unbounds="any", always_valid=True):
     return DateTimeSpan(start_datetime=start1, end_datetime=end1)
 
 
-__all__ = ("timespans",)
+__all__ = ("timespans", "datetimespans")

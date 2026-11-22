@@ -18,9 +18,15 @@ from enum import IntEnum
 from functools import reduce
 from typing import Iterator, cast
 
+from typing_extensions import deprecated
+
 from xotl.tools.symbols import Unset  # noqa
 
 
+@deprecated(
+    "xotl.tools.future.datetime.WEEKDAY is deprecated; use calendar.MONDAY ... calendar.SUNDAY.",
+    category=None,
+)
 class WEEKDAY(IntEnum):
     """Simple constants for 'weekday' method."""
 
@@ -33,6 +39,9 @@ class WEEKDAY(IntEnum):
     SUNDAY = 6
 
 
+@deprecated(
+    "xotl.tools.future.datetime.ISOWEEKDAY is deprecated without replacement.", category=None
+)
 class ISOWEEKDAY(IntEnum):
     """Simple constants for 'weekday' method."""
 

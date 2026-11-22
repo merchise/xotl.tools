@@ -10,6 +10,8 @@
 """A protocol to obtain or manage object names."""
 
 # FIX: These imports must be local
+from typing_extensions import deprecated
+
 from xotl.tools.symbols import Undefined as _undef
 
 # TODO: This module must be reviewed and deprecate most of it.
@@ -205,6 +207,7 @@ def module_name(item):
     return str(res)
 
 
+@deprecated("xotl.tools.names.simple_name is deprecated without replacement.")
 def simple_name(item, join=True):
     """Returns the simple name for the given object.
 

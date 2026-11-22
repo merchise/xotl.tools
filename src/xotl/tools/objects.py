@@ -260,9 +260,7 @@ class SafeDataItem:
         """Generate a unique new name."""
         from time import time
 
-        from xotl.tools.bases import int2str
-
-        return "_%s" % int2str(int(1000000 * time()))
+        return f"_{int(1000000 * time()):x}"
 
     def __parse_arguments(self, *args, **kwargs):
         """Assign parsed arguments to the just created instance."""
@@ -1001,6 +999,7 @@ def FinalSubclassEnumeration(superclass, *, dynamic=True):
 
 # TODO: Check `xotl.tools.future.types.DynamicClassAttribute`:class: for more
 # information and to compare with this one.
+@deprecated("xotl.tools.objects.xproperty is deprecated without replacement.")
 class xproperty(property):
     """Descriptor that gets values the same for instances and for classes.
 
@@ -1098,6 +1097,7 @@ class classproperty(property):
         super().__delete__(obj)
 
 
+@deprecated("xotl.tools.objects.staticproperty is deprecated without replacement.")
 class staticproperty(property):
     """A descriptor that behaves like properties for instances but static.
 

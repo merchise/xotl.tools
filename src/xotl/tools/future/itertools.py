@@ -16,6 +16,8 @@
 
 from typing import Any, Callable, Iterable, Iterator, List, Tuple, TypeVar, cast
 
+from typing_extensions import deprecated
+
 from xotl.tools.symbols import Unset
 
 T = TypeVar("T")
@@ -100,6 +102,7 @@ def flatten(sequence, is_scalar=None, depth=None):
                 yield subitem
 
 
+@deprecated("xotl.tools.future.itertools.pop_first is deprecated without replacement.")
 def pop_first(source, keys, default=None):
     """Pop first value from `source` from given `keys`.
 
@@ -123,6 +126,7 @@ def pop_first(source, keys, default=None):
     return next((source.pop(key) for key in keys if key in source), default)
 
 
+@deprecated("xotl.tools.future.itertools.multi_pop is deprecated without replacement.")
 def multi_pop(source, *keys):
     """Pop values from `source` of all given `keys`.
 

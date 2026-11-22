@@ -107,3 +107,16 @@
   checkers.  Use the boundary definition matching its keyword directly:
   `~xotl.tools.bound.timed`:func:, `~xotl.tools.bound.times`:func:, `~xotl.tools.bound.pred`:func:,
   `~xotl.tools.bound.until_errors`:func:, or `~xotl.tools.bound.accumulated`:func:.
+
+- Deprecate the entire `xotl.tools.bases`:mod: module, including ``int2str``, ``str2int``,
+  ``B32`` and ``B64``.  Use plain integers or `uuid`:mod: for references, and `int`:func: and
+  `format`:func: for numeric bases.  Existing behavior is retained.
+
+- Deprecate undocumented definitions that nothing in xotl.tools uses, without replacement unless
+  noted: ``xotl.tools.names.simple_name``; ``xotl.tools.objects.xproperty`` and
+  ``staticproperty``; ``xotl.tools.fs.iter_dict_files``, ``regex_rename``, ``get_regex_filter``,
+  ``get_wildcard_filter``, ``get_mime_filter``, ``nice_size``, ``set_stat`` and ``read_file``
+  (use `pathlib.Path.read_text`:meth:); ``xotl.tools.future.datetime.WEEKDAY`` (use the
+  `calendar`:mod: day constants) and ``ISOWEEKDAY``; ``xotl.tools.future.itertools.pop_first``
+  and ``multi_pop``; and the entire ``xotl.tools.tasking.lock`` and ``xotl.tools.tasking.safe``
+  modules.  Existing behavior is retained.

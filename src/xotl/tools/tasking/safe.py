@@ -7,10 +7,18 @@
 # This is free software; you can do what the LICENCE file allows you to.
 #
 
-"""Python context with thread-safe queued data."""
+"""Python context with thread-safe queued data.
+
+.. deprecated:: 3.6.0
+   This entire module is deprecated without replacement.  No removal version is promised.
+
+"""
+
+from typing_extensions import deprecated
 
 
 # TODO: Optimize this by using standard threading locks
+@deprecated("xotl.tools.tasking.safe is deprecated without replacement.")
 class SafeData:
     """Python context with queued data."""
 
