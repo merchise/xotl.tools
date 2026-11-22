@@ -29,13 +29,6 @@ from xotl.tools.validators.identifiers import (  # noqa
 )
 
 
-def _adorn_checker_name(name):
-    """Make more attractive or legible a checker name."""
-    res = name.replace("_AND_", " & ")
-    res = res.replace("_OR_", " | ")
-    return res.replace("<lambda>", "<λ>")
-
-
 def _get_checker_name(checker):
     """Return a nice name for a `checker`.
 
