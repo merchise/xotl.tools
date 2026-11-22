@@ -82,3 +82,6 @@
   ``sync_call``.  Prefer `asyncio`:mod: with ``async``/``await``, and `concurrent.futures`:mod: to
   run blocking functions in threads.  Existing behavior is retained.  See the
   `xotl.tools.future.threading`:mod: migration guidance for the differences.
+
+- Deprecate the entire `xotl.tools.keywords`:mod: module.  Use `keyword.iskeyword`:func:
+  directly where keyword names need special treatment.  Existing behavior is retained.
