@@ -209,9 +209,7 @@ class OpenDictMixin:
     def __dir__(self):
         """Return normal "dir" plus valid keys as attributes."""
         # TODO: Check if super must be called if defined
-        from xotl.tools.objects import fulldir
-
-        return list(set(~self) | fulldir(self))
+        return list(set(~self) | set(object.__dir__(self)))
 
     def __getattr__(self, name):
         from xotl.tools.future.inspect import get_attr_value

@@ -11,8 +11,10 @@
 
 from collections.abc import Iterable, Mapping, MutableMapping
 from contextlib import contextmanager
-from functools import partial
+from functools import cached_property, partial
 from inspect import _static_getmro
+
+from typing_extensions import deprecated
 
 from xotl.tools.symbols import Unset
 
@@ -491,6 +493,9 @@ def fix_private_name(cls, name):
 # consistent, this imposes a refactoring of some of 'xotl.tools.future.types'
 # and move all the "is_classmethod", "is_staticmethod" and inspection-related
 # functions there.
+@deprecated(
+    "xotl.tools.objects.get_method_function is deprecated; use inspect.getattr_static instead."
+)
 def get_method_function(cls, method_name):
     """Get definition function given in its `method_name`.
 
@@ -498,7 +503,15 @@ def get_method_function(cls, method_name):
     ``getattr(cls, method_name)`` because the last one return the unbound
     method and this a python function.
 
+    .. deprecated:: 3.6.0
+       Use ``inspect.getattr_static(cls, method_name, None)`` instead.  See the
+       `xotl.tools.objects`:mod: migration guidance for the differences.
+
     """
+    return _get_method_function(cls, method_name)
+
+
+def _get_method_function(cls, method_name):
     if not isinstance(cls, type):
         cls = cls.__class__
     mro = cls.mro()
@@ -513,6 +526,7 @@ def get_method_function(cls, method_name):
     return res
 
 
+@deprecated("xotl.tools.objects.build_documentation is deprecated; use inspect.getdoc instead.")
 def build_documentation(cls, get_doc=None, deep=1):
     """Build a proper documentation from a class `cls`.
 
@@ -522,7 +536,14 @@ def build_documentation(cls, get_doc=None, deep=1):
     The function `get_doc` get the documentation of a given class. If
     no function is given, then attribute ``__doc__`` is used.
 
+    .. deprecated:: 3.6.0
+       Use `inspect.getdoc`:func: instead.
+
     """
+    return _build_documentation(cls, get_doc, deep)
+
+
+def _build_documentation(cls, get_doc=None, deep=1):
     from xotl.tools.future.codecs import safe_decode
 
     assert isinstance(cls, type), _INVALID_CLASS_TYPE_MSG
@@ -548,6 +569,7 @@ def build_documentation(cls, get_doc=None, deep=1):
     return res
 
 
+@deprecated("xotl.tools.objects.fix_class_documentation is deprecated; use inspect.getdoc instead.")
 def fix_class_documentation(
     cls,
     ignore=None,
@@ -569,6 +591,11 @@ def fix_class_documentation(
     :param min_length: specify that documentations with less that a number of
                        characters, also are ignored.
 
+    .. deprecated:: 3.6.0
+       Use `inspect.getdoc`:func: when reading the documentation instead of
+       modifying ``__doc__``; it already inherits the documentation from base
+       classes.
+
     """
     assert isinstance(cls, type), _INVALID_CLASS_TYPE_MSG
     if _len(cls.__doc__) < min_length:
@@ -580,13 +607,16 @@ def fix_class_documentation(
             else:
                 return None
 
-        doc = build_documentation(cls, get_doc, deep)
+        doc = _build_documentation(cls, get_doc, deep)
         if doc:
             cls.__doc__ = doc
         elif default:
             cls.__doc__ = default(cls) if callable(default) else default
 
 
+@deprecated(
+    "xotl.tools.objects.fix_method_documentation is deprecated; use inspect.getdoc instead."
+)
 def fix_method_documentation(cls, method_name, ignore=None, min_length=10, deep=1, default=None):
     """Fix the documentation for the given class using its super-classes.
 
@@ -602,9 +632,14 @@ def fix_method_documentation(cls, method_name, ignore=None, min_length=10, deep=
     :param min_length: specify that documentations with less that a number of
                        characters, also are ignored.
 
+    .. deprecated:: 3.6.0
+       Use `inspect.getdoc`:func: when reading the documentation instead of
+       modifying ``__doc__``; it already inherits the documentation of
+       overridden methods from base classes.
+
     """
     assert isinstance(cls, type), _INVALID_CLASS_TYPE_MSG
-    method = get_method_function(cls, method_name)
+    method = _get_method_function(cls, method_name)
     if method and _len(method.__doc__) < min_length:
         ignore = ignore or ()
 
@@ -618,15 +653,22 @@ def fix_method_documentation(cls, method_name, ignore=None, min_length=10, deep=
             else:
                 return None
 
-        doc = build_documentation(cls, get_doc, deep)
+        doc = _build_documentation(cls, get_doc, deep)
         if doc:
             method.__doc__ = doc
         elif default:
             method.__doc__ = default(cls) if callable(default) else default
 
 
+@deprecated("xotl.tools.objects.fulldir is deprecated; use dir() instead.")
 def fulldir(obj):
-    """Return a set with all attribute names defined in `obj`"""
+    """Return a set with all attribute names defined in `obj`
+
+    .. deprecated:: 3.6.0
+       Use ``set(dir(obj))`` instead.  See the `xotl.tools.objects`:mod:
+       migration guidance for the differences.
+
+    """
     from xotl.tools.future.inspect import get_attr_value
 
     def getdir(o):
@@ -1142,43 +1184,26 @@ class staticproperty(property):
             raise AttributeError("can't delete attribute")
 
 
-try:
-    from functools import cached_property
+@deprecated(
+    "xotl.tools.objects.memoized_property is deprecated; use functools.cached_property instead."
+)
+class memoized_property(cached_property):
+    """A read-only property that is only evaluated once per instance.
 
-    class memoized_property(cached_property):
-        def __init__(self, func, doc=None):
-            super().__init__(func)
-            self.__doc__ = doc or func.__doc__
-            self.__name__ = func.__name__
+    .. deprecated:: 3.6.0
+       Use `functools.cached_property`:class: instead.  See the
+       `xotl.tools.objects`:mod: migration guidance for the differences.
 
-        def reset(self, instance):
-            """Clear the cached value of `instance`."""
-            instance.__dict__.pop(self.__name__, None)
+    """
 
-except ImportError:
-    # The following is extracted from the SQLAlchemy project's codebase, merit and
-    # copyright goes to SQLAlchemy authors.
-    #
-    # Copyright (C) 2005-2011 the SQLAlchemy authors and contributors
-    #
-    # This module is part of SQLAlchemy and is released under the MIT License:
-    # http://www.opensource.org/licenses/mit-license.php
-    #
-    class memoized_property:
-        def __init__(self, fget, doc=None):
-            self.fget = fget
-            self.__doc__ = doc or fget.__doc__
-            self.__name__ = fget.__name__
+    def __init__(self, func, doc=None):
+        super().__init__(func)
+        self.__doc__ = doc or func.__doc__
+        self.__name__ = func.__name__
 
-        def __get__(self, obj, cls):
-            if obj is None:
-                return self
-            obj.__dict__[self.__name__] = result = self.fget(obj)
-            return result
-
-        def reset(self, instance):
-            """Clear the cached value of `instance`."""
-            instance.__dict__.pop(self.__name__, None)
+    def reset(self, instance):
+        """Clear the cached value of `instance`."""
+        instance.__dict__.pop(self.__name__, None)
 
 
 def setdefaultattr(obj, name, value):
@@ -1681,6 +1706,7 @@ def temp_attributes(obj, attrs, getter=smart_getter, setter=smart_setter):
         yield
 
 
+@deprecated("xotl.tools.objects.import_object is deprecated; use pkgutil.resolve_name instead.")
 def import_object(name, package=None, sep=".", default=None, **kwargs):
     """Get symbol by qualified name.
 
@@ -1706,6 +1732,10 @@ def import_object(name, package=None, sep=".", default=None, **kwargs):
         >>> from celery.concurrency.processes import TaskPool
         >>> import_object(TaskPool) is TaskPool
         True
+
+    .. deprecated:: 3.6.0
+       Use `pkgutil.resolve_name`:func: instead.  See the `xotl.tools.objects`:mod:
+       migration guidance for the differences.
 
     """
     import importlib
