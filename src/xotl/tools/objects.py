@@ -1080,6 +1080,9 @@ class classproperty(property):
        Python 3.11 removed this possibility, so we might be better off with a unique implementation
        of this pattern.
 
+    .. versionchanged:: 3.6.0 The type stub accepts ``fset``, ``fdel`` and ``doc``, and declares
+       instance assignment and deletion.
+
     """
 
     def __get__(self, instance, owner):

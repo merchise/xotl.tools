@@ -53,6 +53,10 @@
 - `~xotl.tools.modules.moduleproperty`:func: passes ``doc`` to its ``base`` only when given, so
   that bases such as `functools.cached_property`:class: can be used.
 
+- The type stub of `~xotl.tools.objects.classproperty`:class: matches its runtime signature: it
+  accepts ``fset``, ``fdel`` and ``doc``, and type checkers accept assigning and deleting it through
+  instances.
+
 .. rubric:: Deprecations
 
 - Deprecate the entire `xotl.tools.clipping`:mod: module for removal in 4.0.0, including ``crop``,
