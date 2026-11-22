@@ -76,7 +76,6 @@ def __error_info(tb, *args, **kwargs):
     `printable_error_info`:func:.
 
     """
-    # TODO: Formalize tests for this
     ALL = True
     res = []
     kwargs.update(dict.fromkeys(args, ALL))

@@ -18,9 +18,7 @@
 
 from typing_extensions import deprecated
 
-# Not part of this module's API (see `__all__`); kept so that existing imports of the identifier
-# validators from this package keep working.
-from xotl.tools.validators.identifiers import (  # noqa
+from .identifiers import (  # noqa
     check_identifier,
     is_valid_full_identifier,
     is_valid_identifier,
@@ -78,8 +76,6 @@ def is_type(cls):
     return inner
 
 
-# TODO: With this new function, `is_type` could be deprecated
-# TODO: Migrate to a class
 @deprecated(
     "xotl.tools.validators.predicate is deprecated; use pydantic or explicit checks instead."
 )
@@ -217,14 +213,11 @@ def check(value, validator, msg=None):
         from xotl.tools.future.inspect import safe_name
 
         if not msg:
-            # TODO: Use the name of validator with `inspect.getattr_static`
-            # when `xotl.tools.future` is ready
             msg = 'Invalid value "%s" of type "%s"'
         msg = msg.format(value=value, type=safe_name(value, affirm=True))
         raise ValueError(msg)
 
 
-# TODO: deprecate `check` in favor of `ok`.
 @deprecated("xotl.tools.validators.ok is deprecated; use pydantic or explicit checks instead.")
 def ok(value, *checkers, **kwargs):
     """Validate a value with several checkers.

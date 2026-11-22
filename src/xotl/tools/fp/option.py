@@ -132,9 +132,7 @@ class Maybe:
     __repr__ = __str__
 
     def __eq__(self, other):
-        return (
-            isinstance(other, type(self)) and self.inner == other.inner or self.inner is other
-        )  # TODO: check if `==` instead `is`
+        return isinstance(other, type(self)) and self.inner == other.inner or self.inner is other
 
     def __ne__(self, other):
         return not (self == other)
