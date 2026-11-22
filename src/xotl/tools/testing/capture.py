@@ -53,3 +53,6 @@ def captured_stderr():
     f = io.StringIO()
     with contextlib.redirect_stderr(f):
         yield f
+
+
+__all__ = ("captured_stderr", "captured_stdout")

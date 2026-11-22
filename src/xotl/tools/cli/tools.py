@@ -128,3 +128,10 @@ def command_name(cls):
     if res is unset:
         res = hyphen_name(cls.__name__)
     return res
+
+
+__all__ = (
+    "command_name",
+    "hyphen_name",
+    "program_name",
+)

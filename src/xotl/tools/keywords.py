@@ -68,3 +68,15 @@ def kwd_deleter(obj):
     from functools import partial
 
     return partial(delkwd, obj)
+
+
+__all__ = (
+    "delkwd",
+    "getkwd",
+    "kwd_deleter",
+    "kwd_getter",
+    "kwd_setter",
+    "org_kwd",
+    "setkwd",
+    "suffix_kwd",
+)

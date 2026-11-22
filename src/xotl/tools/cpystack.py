@@ -28,6 +28,7 @@ __all__ = (
     "object_finder",
     "track_value",
     "iter_stack",
+    "printable_error_info",
 )
 
 MAX_DEEP = 25

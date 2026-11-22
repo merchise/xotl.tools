@@ -299,3 +299,12 @@ def check_no_extra_kwargs(kwargs):
         plural = "" if len(kwargs) == 1 else "s"
         msg = 'Unexpected keyword argument%s: "%s"!'
         raise TypeError(msg % (plural, ", ".join(kwargs)))
+
+
+__all__ = (
+    "check",
+    "check_no_extra_kwargs",
+    "is_type",
+    "ok",
+    "predicate",
+)

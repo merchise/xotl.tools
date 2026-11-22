@@ -31,8 +31,8 @@ Commands can be registered by:
 
 """
 
-import typing as t
 from abc import ABC, ABCMeta, abstractmethod
+from typing import Any
 
 from typing_extensions import deprecated
 
@@ -150,10 +150,10 @@ class CommandMeta(ABCMeta):
 class Command(ABC, metaclass=CommandMeta):
     """Base for all commands."""
 
-    __settings__: t.Dict[str, t.Any] = {
+    __settings__: dict[str, Any] = {
         # 'default_command' : None
     }
-    __registry_cache__: t.Dict[str, t.Any] = {}
+    __registry_cache__: dict[str, Any] = {}
 
     def __str__(self):
         return command_name(type(self))
@@ -291,3 +291,11 @@ class Help(Command):
 
 
 HELP_NAME = command_name(Help)
+
+
+__all__ = (
+    "Command",
+    "CommandMeta",
+    "HELP_NAME",
+    "Help",
+)

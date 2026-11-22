@@ -8,7 +8,11 @@
 #
 """Codec registry, base classes and tools."""
 
-__all__ = ["force_encoding", "safe_decode"]
+__all__ = (
+    "force_encoding",
+    "safe_decode",
+    "safe_encode",
+)
 
 
 def force_encoding(encoding=None):

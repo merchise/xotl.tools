@@ -102,3 +102,9 @@ class InfinityType:
 
 
 Infinity = InfinityType(+1)
+
+
+__all__ = (
+    "Infinity",
+    "InfinityComparable",
+)

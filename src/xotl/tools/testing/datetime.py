@@ -126,3 +126,6 @@ def datetimespans(draw, dates=None, unbounds="any", always_valid=True):
         start1 = date1
         end1 = date2
     return DateTimeSpan(start_datetime=start1, end_datetime=end1)
+
+
+__all__ = ("timespans",)

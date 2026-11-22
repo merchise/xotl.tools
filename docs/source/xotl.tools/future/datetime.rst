@@ -3,6 +3,8 @@
 
 .. testsetup::
 
+   from datetime import date, datetime, timedelta
+
    from xotl.tools.future.datetime import *
 
 

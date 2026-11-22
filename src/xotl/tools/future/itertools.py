@@ -14,7 +14,7 @@
 
 """
 
-from typing import Any, Callable, Iterable, Iterator, List, Optional, Tuple, TypeVar, Union, cast
+from typing import Any, Callable, Iterable, Iterator, List, Tuple, TypeVar, cast
 
 from xotl.tools.symbols import Unset
 
@@ -25,11 +25,11 @@ V = TypeVar("V")
 
 def first_non_null(
     iterable: Iterable[X],
-    default: Optional[V] = None,
+    default: V | None = None,
     *,
-    key: Optional[Callable[[X], Any]] = None,
-    getvalue: Optional[Callable[[X], Optional[V]]] = None,
-) -> Optional[V]:
+    key: Callable[[X], Any] | None = None,
+    getvalue: Callable[[X], V | None] | None = None,
+) -> V | None:
     """Returns the first value from iterable which is non-null w.r.t to the key.
 
     This is roughly the same as::
@@ -46,7 +46,7 @@ def first_non_null(
     if key is None:
         key = cast(Callable[[X], X], lambda x: x)
     if getvalue is None:
-        get = cast(Callable[[X], Optional[V]], lambda x: x)
+        get = cast(Callable[[X], V | None], lambda x: x)
     else:
         get = getvalue
     return next((get(x) for x in iterable if key(x)), default)
@@ -275,8 +275,8 @@ NO_FILL = object()
 def slides(
     iterable: Iterable[T],
     width: int = 2,
-    fill: Optional[X] = None,
-) -> Iterator[Tuple[Union[T, X, None], ...]]:
+    fill: X | None = None,
+) -> Iterator[Tuple[T | X | None, ...]]:
     """Creates a sliding window of a given `width` over an iterable::
 
         >>> list(slides(range(1, 11)))
@@ -305,7 +305,7 @@ def slides(
     from itertools import cycle, repeat
 
     pos = 0
-    res: List[Union[T, X, None]] = []
+    res: List[T | X | None] = []
     iterator = iter(iterable)
     unset = cast(T, Unset)
     current = next(iterator, unset)
@@ -320,7 +320,7 @@ def slides(
             pos = 0
     if res:
         if isinstance(fill, Iterable):
-            filler: Iterator[Optional[X]] = cycle(fill)
+            filler: Iterator[X | None] = cycle(fill)
         else:
             filler = repeat(fill)
         while pos < width:
@@ -332,8 +332,8 @@ def slides(
 def continuously_slides(
     iterable: Iterable[T],
     width: int = 2,
-    fill: Optional[X] = None,
-) -> Iterator[Tuple[Optional[Union[T, X]], ...]]:
+    fill: X | None = None,
+) -> Iterator[Tuple[T | X | None, ...]]:
     """Similar to `slides`:func: but moves one item at the time (i.e
     continuously).
 
@@ -348,7 +348,7 @@ def continuously_slides(
 
     """
     i = iter(iterable)
-    res: List[Union[T, X, None]] = []
+    res: List[T | X | None] = []
     while len(res) < width:
         current = next(i, fill)
         res.append(current)
@@ -428,3 +428,18 @@ def zip_map(funcs: Iterable[Callable[[A], B]], args: Iterable[A]) -> Iterator[B]
     """
     for fn, arg in zip(funcs, args):
         yield fn(arg)
+
+
+__all__ = (
+    "NO_FILL",
+    "continuously_slides",
+    "delete_duplicates",
+    "dict_update_new",
+    "first_non_null",
+    "flatten",
+    "iter_delete_duplicates",
+    "iter_without_duplicates",
+    "slides",
+    "ungroup",
+    "zip_map",
+)

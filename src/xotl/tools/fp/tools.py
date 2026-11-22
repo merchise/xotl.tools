@@ -332,3 +332,15 @@ class full_args(tuple):
         else:
             msg = "Expecting None, a tuple, a list, or a dict; {} found"
             raise TypeError(msg.format(type(arg).__name__))
+
+
+__all__ = (
+    "compose",
+    "constant",
+    "fst",
+    "full_args",
+    "identity",
+    "kw_args",
+    "pos_args",
+    "snd",
+)

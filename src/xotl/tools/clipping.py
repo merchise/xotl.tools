@@ -31,7 +31,13 @@ from functools import partial
 
 from typing_extensions import deprecated
 
-__all__ = ("crop", "small", "ELLIPSIS", "DEFAULT_MAX_WIDTH")
+__all__ = (
+    "crop",
+    "small",
+    "ELLIPSIS",
+    "DEFAULT_MAX_WIDTH",
+    "crop_iterator",
+)
 
 
 #: Value for `max_width` parameter in functions that shorten strings, must not
