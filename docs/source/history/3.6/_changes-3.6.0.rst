@@ -90,3 +90,6 @@
   `xotl.tools.validators`:mod:.  Use Pydantic, or explicit checks that raise exceptions, instead.
   Existing behavior is retained.  The identifier validators in
   `xotl.tools.validators.identifiers`:mod: are not deprecated.
+
+- Deprecate `xotl.tools.string.cut_prefix`:func: and `~xotl.tools.string.cut_suffix`:func:.  Use
+  `str.removeprefix`:meth: and `str.removesuffix`:meth: instead.
