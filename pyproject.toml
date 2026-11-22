@@ -8,8 +8,6 @@ authors = [
 license="MIT"
 readme="README.rst"
 requires-python = ">=3.10"
-homepage="https://gitlab.merchise.org/merchise/xotl.tools"
-documentation="https://merchise-autrement.gitlab.io/xotl.tools/"
 classifiers = [
     "Development Status :: 5 - Production/Stable",
     "Intended Audience :: Developers",
@@ -30,6 +28,12 @@ dependencies = [
     "typing-extensions>=4.16.0; python_version >= '3.15'",
     "packaging>=23.2",
 ]
+
+[project.urls]
+Homepage = "https://gitlab.merchise.org/merchise/xotl.tools"
+Source = "https://gitlab.merchise.org/merchise/xotl.tools"
+Documentation = "https://merchise-autrement.gitlab.io/xotl.tools/"
+Changelog = "https://merchise-autrement.gitlab.io/xotl.tools/history/index.html"
 
 
 [dependency-groups]
