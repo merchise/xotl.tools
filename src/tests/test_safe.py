@@ -10,9 +10,8 @@ from xotl.tools.tasking.safe import SafeData
 
 
 def test_safe():
+    from threading import Thread
     from time import sleep
-
-    from xotl.tools.future.threading import async_call
 
     data = {}
     qd = SafeData(data, timeout=5.0)
@@ -27,8 +26,8 @@ def test_safe():
             d[name] = True
 
     one, two = "one", "two"
-    async_call(inner, args=[one, 1, 6])
-    async_call(inner, args=[two, 8, 3])
+    Thread(target=inner, args=[one, 1, 6], daemon=True).start()
+    Thread(target=inner, args=[two, 8, 3], daemon=True).start()
     finish = {one: False, two: False}
     while not (finish[one] and finish[two]):
         with qd as d:

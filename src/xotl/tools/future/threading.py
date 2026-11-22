@@ -12,11 +12,22 @@
 You may use it as drop-in replacement of ``threading``. Although we don't
 document all items here.  Refer to `threading`:mod: documentation.
 
+.. deprecated:: 3.6.0
+   This entire module is deprecated.  Use `asyncio`:mod: with ``async``/``await``
+   for concurrent I/O, and `concurrent.futures`:mod: (or `threading`:mod:) to run
+   blocking functions in threads.  No removal version is promised.
+
 """
 
 from threading import Event, RLock, Thread, Timer
 
+from typing_extensions import deprecated
 
+
+@deprecated(
+    "xotl.tools.future.threading.async_call is deprecated; "
+    "use asyncio or concurrent.futures instead."
+)
 def async_call(func, args=None, kwargs=None, callback=None, onerror=None):
     """Executes a function asynchronously.
 
@@ -33,7 +44,15 @@ def async_call(func, args=None, kwargs=None, callback=None, onerror=None):
 
     :rtype: `Event`:class:
 
+    .. deprecated:: 3.6.0
+       Use `asyncio`:mod: or `concurrent.futures.ThreadPoolExecutor`:class:
+       instead.  See the `xotl.tools.future.threading`:mod: migration guidance.
+
     """
+    return _async_call(func, args, kwargs, callback, onerror)
+
+
+def _async_call(func, args=None, kwargs=None, callback=None, onerror=None):
     event = Event()
     event.clear()
     if not args:
@@ -74,7 +93,7 @@ class _SyncronizedCaller:
 
         events = []
         for which in funcs:
-            event = async_call(which, callback=_syncronized_callback)
+            event = _async_call(which, callback=_syncronized_callback)
             events.append(event)
         if timeout:
 
@@ -102,6 +121,10 @@ class _SyncronizedCaller:
             timer.cancel()
 
 
+@deprecated(
+    "xotl.tools.future.threading.sync_call is deprecated; "
+    "use asyncio or concurrent.futures instead."
+)
 def sync_call(funcs, callback, timeout=None):
     """Calls several functions, each one in it's own thread.
 
@@ -118,6 +141,10 @@ def sync_call(funcs, callback, timeout=None):
     .. todo:: Abort the execution of a thread.
 
     :param funcs: A sequences of callables that receive no arguments.
+
+    .. deprecated:: 3.6.0
+       Use `concurrent.futures.as_completed`:func: or `asyncio`:mod: instead.
+       See the `xotl.tools.future.threading`:mod: migration guidance.
 
     """
     sync_caller = _SyncronizedCaller()
