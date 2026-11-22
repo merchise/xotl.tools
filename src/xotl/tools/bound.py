@@ -12,6 +12,8 @@
 from functools import wraps
 from types import FunctionType, GeneratorType
 
+from typing_extensions import deprecated
+
 
 class BoundedType(type):
     """A bounded generator/function."""
@@ -453,6 +455,10 @@ def until_errors(*errors, **kwargs):
     return _catch()
 
 
+@deprecated(
+    "xotl.tools.bound.until is deprecated; use timed, times, pred, until_errors, or accumulated "
+    "instead."
+)
 def until(**kwargs):
     """An idiomatic alias to other boundary definitions.
 
@@ -472,6 +478,10 @@ def until(**kwargs):
     .. warning:: You cannot mix many calls.
 
     .. versionadded:: 1.7.2
+
+    .. deprecated:: 3.6.0
+       Its keyword-only dispatch can't be checked by static type checkers.  Use the boundary
+       definition matching the keyword directly, as listed above.
 
     """
     maxtime = kwargs.pop("maxtime", None)

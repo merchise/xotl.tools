@@ -93,7 +93,7 @@ Included boundary conditions
 
 .. autofunction:: until_errors(*errors)
 
-.. autofunction:: until(time=None, times=None, errors=None)
+.. autofunction:: until(*, maxtime=None, times=None, pred=None, skipargs=True, errors=None, accumulate=None, path=None, initial=0)
 
 
 Chaining several boundary conditions
