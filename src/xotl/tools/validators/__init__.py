@@ -7,12 +7,19 @@
 # This is free software; you can do what the LICENCE file allows you to.
 #
 
-"""Some generic value validators and regular expressions and validation
-functions for several identifiers.
+"""Some generic value validators.
+
+.. deprecated:: 3.6.0
+   All functions in this module are deprecated.  Use Pydantic, or explicit checks that raise
+   exceptions, instead.  No removal version is promised.  The identifier validators in
+   `xotl.tools.validators.identifiers`:mod: are not deprecated.
 
 """
 
-# TODO: Check next import, it looks like one of the modules must be deprecated
+from typing_extensions import deprecated
+
+# Not part of this module's API (see `__all__`); kept so that existing imports of the identifier
+# validators from this package keep working.
 from xotl.tools.validators.identifiers import (  # noqa
     check_identifier,
     is_valid_full_identifier,
@@ -59,6 +66,7 @@ def _get_checker_name(checker):
         return res
 
 
+@deprecated("xotl.tools.validators.is_type is deprecated; use pydantic or explicit checks instead.")
 def is_type(cls):
     """Return a validator with the same name as the type given as argument
     `value`.
@@ -79,6 +87,9 @@ def is_type(cls):
 
 # TODO: With this new function, `is_type` could be deprecated
 # TODO: Migrate to a class
+@deprecated(
+    "xotl.tools.validators.predicate is deprecated; use pydantic or explicit checks instead."
+)
 def predicate(*checkers, **kwargs):
     """Return a validation checker for types and simple conditions.
 
@@ -183,6 +194,7 @@ def predicate(*checkers, **kwargs):
     return inner
 
 
+@deprecated("xotl.tools.validators.check is deprecated; use pydantic or explicit checks instead.")
 def check(value, validator, msg=None):
     """Check a `value` with a `validator`.
 
@@ -220,6 +232,7 @@ def check(value, validator, msg=None):
 
 
 # TODO: deprecate `check` in favor of `ok`.
+@deprecated("xotl.tools.validators.ok is deprecated; use pydantic or explicit checks instead.")
 def ok(value, *checkers, **kwargs):
     """Validate a value with several checkers.
 
@@ -283,6 +296,9 @@ def ok(value, *checkers, **kwargs):
         raise ValueError(msg)
 
 
+@deprecated(
+    "xotl.tools.validators.check_no_extra_kwargs is deprecated; use pydantic or explicit checks instead."
+)
 def check_no_extra_kwargs(kwargs):
     """Check that no extra keyword arguments are still not processed.
 

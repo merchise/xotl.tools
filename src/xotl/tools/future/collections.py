@@ -305,7 +305,7 @@ class OpenDictMixin:
         from keyword import iskeyword
 
         from xotl.tools.string import slugify
-        from xotl.tools.validators import is_valid_identifier
+        from xotl.tools.validators.identifiers import is_valid_identifier
 
         res = key if is_valid_identifier(key) else slugify(key, "_")
         return f"{res}_" if iskeyword(res) else res
