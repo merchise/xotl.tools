@@ -85,3 +85,8 @@
 
 - Deprecate the entire `xotl.tools.keywords`:mod: module.  Use `keyword.iskeyword`:func:
   directly where keyword names need special treatment.  Existing behavior is retained.
+
+- Deprecate ``check``, ``ok``, ``predicate``, ``is_type``, and ``check_no_extra_kwargs`` in
+  `xotl.tools.validators`:mod:.  Use Pydantic, or explicit checks that raise exceptions, instead.
+  Existing behavior is retained.  The identifier validators in
+  `xotl.tools.validators.identifiers`:mod: are not deprecated.

@@ -102,7 +102,7 @@ def crop(obj, max_width=None, canonical=False):
     """
     max_width = _check_max_width(max_width, caller="crop")
     if isinstance(obj, str):
-        res = obj  # TODO: reduce
+        res = obj
     else:
         oper = getattr(obj, OPERATOR_NAME, partial(_crop, obj))
         if isinstance(oper, str):

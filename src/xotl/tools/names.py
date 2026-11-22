@@ -119,7 +119,7 @@ def _get_best_name(names, safe=False, full=False):
     full identifier.
 
     """
-    from xotl.tools.validators import (
+    from xotl.tools.validators.identifiers import (
         is_valid_full_identifier,
         is_valid_identifier,
         is_valid_public_identifier,

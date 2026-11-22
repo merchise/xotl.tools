@@ -466,7 +466,6 @@ class ParamSchemeRow:
         information).
 
         """
-        # TODO: calculate the key value in the constructor
         from xotl.tools.fp.option import none
 
         res = self._key

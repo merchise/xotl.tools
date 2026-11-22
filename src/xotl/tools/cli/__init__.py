@@ -111,7 +111,7 @@ class CommandMeta(ABCMeta):
             raise TypeError(msg.format(aux + 2))
 
     def set_setting(cls, name, value):
-        cls.__settings__[name] = value  # TODO: Check type
+        cls.__settings__[name] = value
 
     def set_default_command(cls, cmd=None):
         """Default command is called when no one is specified.
@@ -136,7 +136,6 @@ class CommandMeta(ABCMeta):
             if cmd is not None:
                 name = cmd if isinstance(cmd, str) else command_name(cmd)
             else:
-                # TODO: consider reset to None
                 raise ValueError("missing command specification!")
         else:
             if cmd is None:
@@ -248,7 +247,6 @@ class Help(Command):
         Use class method "get
 
         """
-        # TODO: Use 'add_subparsers' in this logic (see 'backlog.org').
         res = cls._arg_parser
         if not res:
             from argparse import ArgumentParser

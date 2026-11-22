@@ -29,16 +29,6 @@ def _len(x):
     return len(x) if x else 0
 
 
-# TODO: Deprecate these two functions, can be used to always return True or
-# False
-def _true(*args, **kwargs):
-    return True
-
-
-def _false(*args, **kwargs):
-    return False
-
-
 class SafeDataItem:
     """A data descriptor that is safe.
 
@@ -101,8 +91,7 @@ class SafeDataItem:
         - A checker for value validity with the keyword argument with any of
           the following names: `validator`, `checker` or `check`.  The checker
           could be a type, a tuple of types, a function receiving the value
-          and return True or False, or a list containing arguments to use
-          `xotl.tools.validators.check`:func:.
+          and return True or False, or a list of such checkers.
 
         - Boolean `False` to avoid assigning the descriptor in the class
           context with the keyword argument `do_assigning`.  Any other value
@@ -187,29 +176,29 @@ class SafeDataItem:
         def inner(method):
             from types import FunctionType as function
 
-            from xotl.tools.validators import check
-
             FUNC_KINDS = ("normal", "static", "class")
             FUNC_TYPES = (function, staticmethod, classmethod)
-            IN_FUNC_TYPES = FUNC_KINDS.__contains__
             KIND_NAME = "kind"
             kind = kwargs.pop(KIND_NAME, FUNC_KINDS[0])
-            if check(kind, IN_FUNC_TYPES) and check(method, FUNC_TYPES):
-                kwargs["do_assigning"] = False
+            if kind not in FUNC_KINDS:
+                raise ValueError(f"Invalid kind {kind!r}; expected one of {FUNC_KINDS}")
+            if not isinstance(method, FUNC_TYPES):
+                raise ValueError(f"Invalid method {method!r}; expected a function")
+            kwargs["do_assigning"] = False
 
-                def init():
-                    from sys import _getframe
+            def init():
+                from sys import _getframe
 
-                    obj = _getframe(1).f_locals["obj"]
-                    if kind == FUNC_KINDS[0]:
-                        return method(obj)
-                    elif kind == FUNC_KINDS[1]:
-                        return method()
-                    else:
-                        return method(type(obj))
+                obj = _getframe(1).f_locals["obj"]
+                if kind == FUNC_KINDS[0]:
+                    return method(obj)
+                elif kind == FUNC_KINDS[1]:
+                    return method()
+                else:
+                    return method(type(obj))
 
-                init.__name__ = method.__name__
-                return SafeDataItem(init, **kwargs)
+            init.__name__ = method.__name__
+            return SafeDataItem(init, **kwargs)
 
         if kwargs:
             return inner
@@ -277,7 +266,7 @@ class SafeDataItem:
 
     def __parse_arguments(self, *args, **kwargs):
         """Assign parsed arguments to the just created instance."""
-        from xotl.tools.validators import is_valid_identifier, predicate
+        from xotl.tools.validators.identifiers import is_valid_identifier
 
         self.attr_name = Unset
         self.init = Unset
@@ -311,7 +300,6 @@ class SafeDataItem:
                 self.do_assigning = False
             else:
                 bads[key] = value
-        self.validator = predicate(self.validator)
         if bads:
             msg = "Invalid keyword arguments: %s\nSee constructor documentation for more info."
             raise ValueError(msg % bads)
@@ -463,36 +451,6 @@ def multi_getter(source, *ids):
     return (get(aux) for aux in ids)
 
 
-def mass_setattr(obj, **attrs):
-    """Set all given attributes and return the same object."""
-    for attr in attrs:
-        setattr(obj, attr, attrs[attr])
-    return obj
-
-
-def is_private_name(name):
-    """Return if `name` is private or not."""
-    prefix = "__"
-    return name.startswith(prefix) and not name.endswith(prefix)
-
-
-def fix_private_name(cls, name):
-    """Correct a private name with Python conventions, return the same value if
-    name is not private.
-
-    """
-    if is_private_name(name):
-        return str("_%s%s" % (cls.__name__, name))
-    else:
-        return name
-
-
-# TODO: @med, @manu, Decide if it's best to create a
-# 'xotl.tools.future.inspect' that extends the standard library module
-# 'inspect' and place this signature-dealing functions there.  Probably, to be
-# consistent, this imposes a refactoring of some of 'xotl.tools.future.types'
-# and move all the "is_classmethod", "is_staticmethod" and inspection-related
-# functions there.
 @deprecated(
     "xotl.tools.objects.get_method_function is deprecated; use inspect.getattr_static instead."
 )
