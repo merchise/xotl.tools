@@ -451,36 +451,6 @@ def multi_getter(source, *ids):
     return (get(aux) for aux in ids)
 
 
-def mass_setattr(obj, **attrs):
-    """Set all given attributes and return the same object."""
-    for attr in attrs:
-        setattr(obj, attr, attrs[attr])
-    return obj
-
-
-def is_private_name(name):
-    """Return if `name` is private or not."""
-    prefix = "__"
-    return name.startswith(prefix) and not name.endswith(prefix)
-
-
-def fix_private_name(cls, name):
-    """Correct a private name with Python conventions, return the same value if
-    name is not private.
-
-    """
-    if is_private_name(name):
-        return str("_%s%s" % (cls.__name__, name))
-    else:
-        return name
-
-
-# TODO: @med, @manu, Decide if it's best to create a
-# 'xotl.tools.future.inspect' that extends the standard library module
-# 'inspect' and place this signature-dealing functions there.  Probably, to be
-# consistent, this imposes a refactoring of some of 'xotl.tools.future.types'
-# and move all the "is_classmethod", "is_staticmethod" and inspection-related
-# functions there.
 @deprecated(
     "xotl.tools.objects.get_method_function is deprecated; use inspect.getattr_static instead."
 )
