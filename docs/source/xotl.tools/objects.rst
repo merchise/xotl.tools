@@ -62,7 +62,7 @@
 
 
 Migration guidance
-==================
+------------------
 
 The following helpers are deprecated since 3.6.0 because the standard library now covers them.
 No removal version is promised.  They keep their existing signatures and behavior, and emit a

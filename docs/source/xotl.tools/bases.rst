@@ -10,7 +10,7 @@
 
 
 Migration guidance
-==================
+------------------
 
 The entire module is deprecated since 3.6.0, without a promised removal version.  Its functions
 and the conversion methods of its classes keep their existing behavior, and emit a

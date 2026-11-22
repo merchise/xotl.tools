@@ -8,7 +8,7 @@
 .. autofunction:: sync_call
 
 Migration guidance
-==================
+------------------
 
 This module was written before Python had ``async``/``await``.  The entire module is deprecated
 since 3.6.0, without a promised removal version.  Its functions keep their existing signatures and

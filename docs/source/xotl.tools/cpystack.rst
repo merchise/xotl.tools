@@ -6,7 +6,7 @@
              object_finder, track_value, iter_stack
 
 Migration guidance
-==================
+------------------
 
 Use the standard-library `traceback`:mod: and `inspect`:mod: modules rather than introducing
 another stack-inspection dependency.  They cover the underlying operations, but their return
@@ -40,7 +40,7 @@ also contain credentials or other sensitive data; capture only what is needed an
 logging or publishing diagnostics.
 
 Compatibility during deprecation
-================================
+--------------------------------
 
 This deprecation does not remove functions or constants or change their signatures.
 No removal version or minimum retention period is promised.  Warnings are emitted inside the

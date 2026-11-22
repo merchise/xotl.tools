@@ -5,7 +5,7 @@
    :members:
 
 Migration guidance
-==================
+------------------
 
 Prefer ordinary Python return values and exceptions over this module's combined option/error
 wrapper protocol.  The entire module is deprecated without a promised removal version or
@@ -42,7 +42,7 @@ are false, ``Wrong`` is false even when its contents are true, and the singleton
 not Python's ``None``.  Preserve those distinctions until callers have migrated deliberately.
 
 Compatibility during deprecation
-================================
+--------------------------------
 
 This change preserves existing classes, signatures, wrapping and equality behavior, and the
 identities of ``false``, ``true``, and ``none``.  Construction and public helpers emit on-use

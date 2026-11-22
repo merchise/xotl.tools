@@ -5,7 +5,7 @@
    :members:
 
 Migration guidance
-==================
+------------------
 
 The functions in this module are deprecated since 3.6.0, without a promised removal version.  They
 keep their existing behavior, and emit a `DeprecationWarning`:class: when called.  The identifier
