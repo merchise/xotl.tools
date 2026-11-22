@@ -71,8 +71,19 @@ class lazy:
 _R_co = TypeVar("_R_co", covariant=True)
 
 class classproperty(Generic[_R_co]):
-    def __init__(self, method: Callable[[Any], _R_co]) -> None: ...
-    def __get__(self, instance: Any, cls: type | None = ...) -> _R_co: ...
+    fget: Callable[[Any], _R_co]
+    fset: Callable[[Any, Any], None] | None
+    fdel: Callable[[Any], None] | None
+    def __init__(
+        self,
+        fget: Callable[[Any], _R_co],
+        fset: Callable[[Any, Any], None] | None = None,
+        fdel: Callable[[Any], None] | None = None,
+        doc: str | None = None,
+    ) -> None: ...
+    def __get__(self, instance: Any, owner: type | None = None) -> _R_co: ...
+    def __set__(self, instance: Any, value: Any) -> None: ...
+    def __delete__(self, instance: Any) -> None: ...
 
 @deprecated(
     "xotl.tools.objects.memoized_property is deprecated; use functools.cached_property instead."
