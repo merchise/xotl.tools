@@ -10,87 +10,64 @@
 
 from typing import Any, Pattern
 
-# TODO: Functions starting with 'cut_' must be reviewed, maybe migrated to
-# some module dedicated to "string trimming".
-try:
-    cut_prefix = str.removeprefix  # type: ignore
-except AttributeError:
+from typing_extensions import deprecated
 
-    def cut_prefix(self: str, prefix: str) -> str:
-        """Removes the leading `prefix` if exists, else return `value`
-        unchanged.
 
-        In Python 3.9+ this is the same as `str.removeprefix`:func:.
+@deprecated("xotl.tools.string.cut_prefix is deprecated; use str.removeprefix instead.")
+def cut_prefix(value: str, prefix: str, /) -> str:
+    """Remove the leading `prefix` from `value`, if present.
 
-        """
-        from xotl.tools.future.codecs import safe_decode, safe_encode
+    .. deprecated:: 3.6.0
+       Use `str.removeprefix`:meth: instead.
 
-        if isinstance(self, str) and isinstance(prefix, bytes):
-            prefix = safe_decode(prefix)
-        elif isinstance(self, bytes) and isinstance(prefix, str):
-            prefix = safe_encode(prefix)
-        return self[len(prefix) :] if self.startswith(prefix) else self
+    """
+    return str.removeprefix(value, prefix)
 
 
 def cut_any_prefix(value: str, *prefixes: str) -> str:
-    """Apply `cut_prefix`:func: for the first matching prefix."""
+    """Apply `str.removeprefix`:meth: for the first matching prefix."""
     result = prev = value
     i, top = 0, len(prefixes)
     while i < top and result == prev:
         prefix, i = prefixes[i], i + 1
-        prev, result = result, cut_prefix(prev, prefix)
+        prev, result = result, str.removeprefix(prev, prefix)
     return result
 
 
 def cut_prefixes(value: str, *prefixes: str) -> str:
-    """Apply `cut_prefix`:func: for all provided prefixes in order."""
+    """Apply `str.removeprefix`:meth: for all provided prefixes in order."""
     result = value
     for prefix in prefixes:
-        result = cut_prefix(result, prefix)
+        result = str.removeprefix(result, prefix)
     return result
 
 
-try:
-    cut_suffix = str.removesuffix  # type: ignore
-except AttributeError:
+@deprecated("xotl.tools.string.cut_suffix is deprecated; use str.removesuffix instead.")
+def cut_suffix(value: str, suffix: str, /) -> str:
+    """Remove the trailing `suffix` from `value`, if present.
 
-    def cut_suffix(self: str, suffix: str) -> str:
-        """Removes the tailing `suffix` if exists, else return `value`
-        unchanged.
+    .. deprecated:: 3.6.0
+       Use `str.removesuffix`:meth: instead.
 
-        In Python 3.9+ this is the same as `str.removesuffix`:func:.
-
-        """
-        from xotl.tools.future.codecs import safe_decode, safe_encode
-
-        if isinstance(self, str) and isinstance(suffix, bytes):
-            suffix = safe_decode(suffix)
-        elif isinstance(self, bytes) and isinstance(suffix, str):
-            suffix = safe_encode(suffix)
-        # Since value.endswith('') is always true but value[:-0] is actually
-        # always value[:0], which is always '', we have to explictly test for
-        # len(suffix)
-        if len(suffix) > 0 and self.endswith(suffix):
-            return self[: -len(suffix)]
-        else:
-            return self
+    """
+    return str.removesuffix(value, suffix)
 
 
 def cut_any_suffix(value: str, *suffixes: str) -> str:
-    """Apply `cut_suffix`:func: for the first matching suffix."""
+    """Apply `str.removesuffix`:meth: for the first matching suffix."""
     result = prev = value
     i, top = 0, len(suffixes)
     while i < top and result == prev:
         suffix, i = suffixes[i], i + 1
-        prev, result = result, cut_suffix(prev, suffix)
+        prev, result = result, str.removesuffix(prev, suffix)
     return result
 
 
 def cut_suffixes(value: str, *suffixes: str) -> str:
-    """Apply `cut_suffix`:func: for all provided suffixes in order."""
+    """Apply `str.removesuffix`:meth: for all provided suffixes in order."""
     result = value
     for suffix in suffixes:
-        result = cut_suffix(result, suffix)
+        result = str.removesuffix(result, suffix)
     return result
 
 
