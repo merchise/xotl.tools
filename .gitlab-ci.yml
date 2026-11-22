@@ -145,13 +145,17 @@ build:
       changes: *code
 
 publish in pypi:
-  <<: *with-python-image
+  <<: *with-uv-image
   variables:
     GIT_STRATEGY: none
+    UV_PUBLISH_USERNAME: $PYPI_USERNAME
+    UV_PUBLISH_PASSWORD: $PYPI_PASSWORD
   stage: publish
   script:
-    - pip install twine
-    - twine upload --skip-existing -u "$PYPI_USERNAME" -p "$PYPI_PASSWORD" dist/*
+    # --check-url skips files the index already has, so re-running the job
+    # after a partial upload is not an error.
+    - uv publish --check-url https://pypi.org/simple/xotl-tools/ dist/*
+    - rm dist/*
   needs:
     - build
   environment:

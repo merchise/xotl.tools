@@ -51,6 +51,42 @@ update: | bootstrap
 build: sync
 	@$(UV) build
 
+
+# Local fallback for the CI release jobs ('build' and 'publish in pypi'), for when the tag pipeline
+# fails after the tag is pushed and a second tag is not wanted.
+#
+# Credentials are uv's: UV_PUBLISH_TOKEN (or UV_PUBLISH_USERNAME and UV_PUBLISH_PASSWORD), the
+# keyring, or a prompt.
+RELEASE_VERSION := $(shell sed -n 's/^version = "\(.*\)"/\1/p' pyproject.toml | head -n1)
+RELEASE_DISTS = dist/xotl_tools-$(RELEASE_VERSION).tar.gz dist/xotl_tools-$(RELEASE_VERSION)-*.whl
+PYPI_CHECK_URL ?= https://pypi.org/simple/xotl-tools/
+
+# The files that go into the distributions.  `publish` checks them against the release tag rather
+# than requiring HEAD to be the tag, since the fix that makes publishing possible (say, to this
+# Makefile) is usually committed after it.
+DIST_INPUTS := src pyproject.toml README.rst LICENSE
+
+# Refuses to publish unless the tree is clean and the distributions' inputs are exactly those of the
+# tag named after the version in pyproject.toml, so what reaches PyPI is what was tagged.
+# --check-url skips the files PyPI already has, so this also completes a partial upload.
+.PHONY: publish
+publish: | bootstrap
+	@if [ -n "$$(git status --porcelain --untracked-files=no)" ]; then \
+		echo "The working tree has uncommitted changes; refusing to publish" >&2; exit 1; \
+	fi
+	@if ! git rev-parse -q --verify "refs/tags/$(RELEASE_VERSION)" >/dev/null; then \
+		echo "There is no tag $(RELEASE_VERSION) (the version in pyproject.toml); refusing to publish" >&2; \
+		exit 1; \
+	fi
+	@if ! git diff --quiet "$(RELEASE_VERSION)" HEAD -- $(DIST_INPUTS); then \
+		echo "The distributions' inputs differ from tag $(RELEASE_VERSION); refusing to publish:" >&2; \
+		git diff --stat "$(RELEASE_VERSION)" HEAD -- $(DIST_INPUTS) >&2; \
+		exit 1; \
+	fi
+	rm -f $(RELEASE_DISTS)
+	$(UV) build
+	$(UV) publish --check-url $(PYPI_CHECK_URL) $(RELEASE_DISTS)
+
 .PHONY: format-python
 format-python: sync
 	@$(RUN) ruff check --fix src
