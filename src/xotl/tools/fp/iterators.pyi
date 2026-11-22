@@ -18,3 +18,8 @@ def kleisli_compose_foldl(
 ) -> Callable[[A], Iterable[C]]: ...
 @overload
 def kleisli_compose_foldl(*fs: Callable[[A], Iterable[A]]) -> Callable[[A], Iterable[A]]: ...
+
+__all__ = (
+    "kleisli_compose",
+    "kleisli_compose_foldl",
+)

@@ -41,3 +41,6 @@ def dedent(text, skip_firstline=False):
     else:
         result = _stdlib.dedent(text)  # pragma: no cover
     return result
+
+
+__all__ = ("dedent",)

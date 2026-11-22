@@ -141,3 +141,10 @@ def moduleproperty(getter, setter=None, deleter=None, doc=None, base=property):
     if deleter:
         result = result.deleter(deleter, _name=name)
     return result
+
+
+__all__ = (
+    "customize",
+    "modulemethod",
+    "moduleproperty",
+)

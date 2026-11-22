@@ -8,7 +8,7 @@
 #
 """Some additions for `string` standard module."""
 
-from typing import Any, Optional, Pattern
+from typing import Any, Pattern
 
 # TODO: Functions starting with 'cut_' must be reviewed, maybe migrated to
 # some module dedicated to "string trimming".
@@ -94,7 +94,7 @@ def cut_suffixes(value: str, *suffixes: str) -> str:
     return result
 
 
-def force_ascii(value: Any, encoding: Optional[str] = None) -> str:
+def force_ascii(value: Any, encoding: str | None = None) -> str:
     """Return the string normal form for the `value`
 
     Convert all non-ascii to valid characters using unicode 'NFKC'
@@ -238,7 +238,7 @@ def slugify(
         if not isinstance(invalid_chars, str):
             invalid_chars = "".join(invalid_chars)
         invalid_chars = _set(invalid_chars)
-    invalid_regex: Optional[Pattern]
+    invalid_regex: Pattern | None
     if invalid_chars:
         invalid_regex = re.compile(r"[{}]+".format(invalid_chars))
         if invalid_regex.search(replacement):
@@ -307,3 +307,16 @@ def make_a10z(string: str) -> str:
        p13n
     """
     return string[0] + str(len(string[1:-1])) + string[-1]
+
+
+__all__ = (
+    "cut_any_prefix",
+    "cut_any_suffix",
+    "cut_prefix",
+    "cut_prefixes",
+    "cut_suffix",
+    "cut_suffixes",
+    "error2str",
+    "make_a10z",
+    "slugify",
+)

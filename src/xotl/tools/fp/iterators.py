@@ -111,3 +111,9 @@ def kleisli_compose_foldl(*fs: Callable[[T], Iterable[T]]) -> Callable[[T], Iter
         return _kleisli_compose_foldl(*fs)
     else:
         return reduce(_kleisli_compose_foldl, fs, lambda x: iter([x]))
+
+
+__all__ = (
+    "kleisli_compose",
+    "kleisli_compose_foldl",
+)

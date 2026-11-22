@@ -495,3 +495,17 @@ def concatfiles(source, target_or_source, /, *additional):
 
 
 del sys
+
+
+__all__ = (
+    "concatfiles",
+    "ensure_filename",
+    "imap",
+    "iter_dirs",
+    "iter_files",
+    "listdir",
+    "makedirs",
+    "rmdirs",
+    "stat",
+    "walk_up",
+)

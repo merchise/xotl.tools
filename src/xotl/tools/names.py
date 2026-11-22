@@ -431,3 +431,9 @@ def identifier_from(arg, /):
         names = (nameof(arg, depth=2, **test) for test in tests)
         res = next((name for name in names if valid(name)), None)
     return res
+
+
+__all__ = (
+    "identifier_from",
+    "nameof",
+)

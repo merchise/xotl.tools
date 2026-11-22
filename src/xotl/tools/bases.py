@@ -186,3 +186,11 @@ class B64symbolic(B64):
 
     table = "0123456789abcdefghijklmnopqrstuvwxyz:;><,._=!@#$^*/?\\{}%`|\"()[~'"
     case_insensitive = True
+
+
+__all__ = (
+    "B32",
+    "B64",
+    "int2str",
+    "str2int",
+)

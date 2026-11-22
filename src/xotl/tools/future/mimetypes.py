@@ -31,3 +31,6 @@ def guess_type(url, strict=True, default=(None, None)):
     if default is not Unset and type is None:
         type, encoding = default
     return type, encoding
+
+
+__all__ = ("guess_type",)

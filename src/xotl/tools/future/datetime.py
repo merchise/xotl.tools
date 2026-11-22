@@ -16,7 +16,7 @@ import operator
 from datetime import date, datetime, timedelta
 from enum import IntEnum
 from functools import reduce
-from typing import Iterator, Optional, cast
+from typing import Iterator, cast
 
 from xotl.tools.symbols import Unset  # noqa
 
@@ -531,7 +531,7 @@ class TimeSpan:
         self.start_date = start_date
         self.end_date = end_date
 
-    def replace(self, *, start_date: Optional[date] = Unset, end_date: Optional[date] = Unset):
+    def replace(self, *, start_date: date | None = Unset, end_date: date | None = Unset):
         """Create a copy with possibly changed attributes.
 
         .. versionadded:: 3.2.0
@@ -991,8 +991,8 @@ class DateTimeSpan(TimeSpan):
     def replace(
         self,
         *,
-        start_datetime: Optional[datetime] = Unset,
-        end_datetime: Optional[datetime] = Unset,
+        start_datetime: datetime | None = Unset,
+        end_datetime: datetime | None = Unset,
     ):
         """Create a copy with possibly changed attributes.
 
@@ -1194,7 +1194,7 @@ class DateTimeSpan(TimeSpan):
     __nonzero__ = __bool__
 
     def __lshift__(self, delta):
-        # type: (Union[int, timedelta]) -> DateTimeSpan
+        # type: (int | timedelta) -> DateTimeSpan
         """Return the date time span displaced to the past in `delta`.
 
         :param delta: The number of days to displace.  It can be either an
@@ -1214,7 +1214,7 @@ class DateTimeSpan(TimeSpan):
         return type(self)(start, end)
 
     def __rshift__(self, delta):
-        # type: (Union[int, timedelta]) -> DateTimeSpan
+        # type: (int | timedelta) -> DateTimeSpan
         """Return the date time span displaced to the future in `delta`.
 
         :param delta: The number of days to displace.  It can be either an
@@ -1294,3 +1294,32 @@ class DateTimeSpan(TimeSpan):
 
 
 del IntEnum
+
+
+__all__ = (
+    "DateField",
+    "DateTimeSpan",
+    "EmptyTimeSpan",
+    "TimeSpan",
+    "daterange",
+    "flextime",
+    "get_month_first",
+    "get_month_last",
+    "get_next_friday",
+    "get_next_monday",
+    "get_next_month",
+    "get_next_saturday",
+    "get_next_sunday",
+    "get_next_thursday",
+    "get_next_tuesday",
+    "get_next_wednesday",
+    "get_previous_friday",
+    "get_previous_monday",
+    "get_previous_saturday",
+    "get_previous_sunday",
+    "get_previous_thursday",
+    "get_previous_tuesday",
+    "get_previous_wednesday",
+    "is_full_month",
+    "strfdelta",
+)

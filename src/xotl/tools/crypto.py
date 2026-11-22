@@ -21,6 +21,8 @@ __all__ = (
     "PASS_PHRASE_LEVEL_MAPPED_DATED",
     "PASS_PHRASE_LEVEL_STRICT",
     "generate_password",
+    "DEFAULT_PASS_PHRASE_LEVEL",
+    "MAX_PASSWORD_SIZE",
 )
 
 

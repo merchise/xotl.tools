@@ -2,9 +2,10 @@ import difflib
 import doctest
 import importlib
 import pprint
-import typing as t
 import unittest
+from collections.abc import Mapping
 from types import ModuleType
+from typing import Any, cast
 
 from .capture import captured_stderr, captured_stdout
 
@@ -20,7 +21,7 @@ class ExtendedBaseTestCase(unittest.TestCase):
         self,
         mod_or_name,
         *,
-        additional_globals: t.Optional[t.Dict[str, t.Any]] = None,
+        additional_globals: dict[str, Any] | None = None,
     ) -> None:
         """Run the doctests of the given module.
 
@@ -33,7 +34,7 @@ class ExtendedBaseTestCase(unittest.TestCase):
         """
         run_module_doctest(mod_or_name, additional_globals=additional_globals)
 
-    def assertDictKVMembers(self, mapping: t.Mapping, **expected):
+    def assertDictKVMembers(self, mapping: Mapping, **expected):
         """Assert `mapping` has the expected key-value pairs (and possibly more)."""
 
         class _missing:
@@ -42,7 +43,7 @@ class ExtendedBaseTestCase(unittest.TestCase):
 
         missing = _missing()
 
-        actual_sequence = expected_sequence = t.cast(t.Tuple[t.Any, ...], ())
+        actual_sequence = expected_sequence = cast(tuple[Any, ...], ())
         for key, expected_value in expected.items():
             expected_sequence += ((key, expected_value),)
             try:
@@ -71,7 +72,7 @@ class ExtendedBaseTestCase(unittest.TestCase):
 def run_module_doctest(
     mod_or_name,
     *,
-    additional_globals: t.Optional[t.Dict[str, t.Any]] = None,
+    additional_globals: dict[str, Any] | None = None,
 ):
     """Run the doctests of the given module.
 
@@ -108,3 +109,9 @@ def run_module_doctest(
         print(stdout.getvalue())
         print(stderr.getvalue())
         raise AssertionError(f"{modname} doctest failed")
+
+
+__all__ = (
+    "ExtendedBaseTestCase",
+    "run_module_doctest",
+)

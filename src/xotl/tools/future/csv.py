@@ -25,7 +25,10 @@ DefaultDialect = unix_dialect
 reader = _stdlib.reader
 
 
-__all__ = ("parse",)
+__all__ = (
+    "parse",
+    "unix_dialect",
+)
 
 
 def parse(data, *dialect, **options):

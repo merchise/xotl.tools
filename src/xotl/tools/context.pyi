@@ -12,3 +12,8 @@ class _ContextProtocol(Protocol[C]):
 
 context: _ContextProtocol
 Context: _ContextProtocol
+
+__all__ = (
+    "Context",
+    "context",
+)
