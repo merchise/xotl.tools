@@ -29,16 +29,6 @@ def _len(x):
     return len(x) if x else 0
 
 
-# TODO: Deprecate these two functions, can be used to always return True or
-# False
-def _true(*args, **kwargs):
-    return True
-
-
-def _false(*args, **kwargs):
-    return False
-
-
 class SafeDataItem:
     """A data descriptor that is safe.
 
