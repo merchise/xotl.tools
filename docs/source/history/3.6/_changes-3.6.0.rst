@@ -120,3 +120,13 @@
   `calendar`:mod: day constants) and ``ISOWEEKDAY``; ``xotl.tools.future.itertools.pop_first``
   and ``multi_pop``; and the entire ``xotl.tools.tasking.lock`` and ``xotl.tools.tasking.safe``
   modules.  Existing behavior is retained.
+
+- Deprecate the entire `xotl.tools.cli`:mod: package, including `xotl.tools.cli.app`:mod: and
+  `xotl.tools.cli.tools`:mod:, in favor of `Click <https://click.palletsprojects.com/>`_ or `Typer
+  <https://typer.tiangolo.com/>`_.  Every public definition now warns when used, with a message
+  naming the replacement; importing the package no longer warns.  Existing behavior is retained.
+  See the `xotl.tools.cli`:mod: migration guidance.
+
+- Deprecate the entire `xotl.tools.future.csv`:mod: module.  Use the standard `csv`:mod: module:
+  ``list(csv.reader(data, ...))`` instead of ``parse`` and `csv.unix_dialect`:class: instead of
+  ``unix_dialect``.  Existing behavior is retained.

@@ -12,9 +12,20 @@
 This module provides an example of how to use `xotl.tools.cli`:mod: to create a
 CLI application.
 
+.. deprecated:: 3.6.0
+   This entire module is deprecated, as the whole `xotl.tools.cli`:mod:
+   package.  Use a `Click <https://click.palletsprojects.com/>`_ group or a
+   `Typer <https://typer.tiangolo.com/>`_ app as the entry point instead.  No
+   removal version is promised.
+
 """
 
+from typing_extensions import deprecated
 
+from xotl.tools.cli.tools import _DEPRECATION_MESSAGE
+
+
+@deprecated(_DEPRECATION_MESSAGE)
 def main(default=None):
     """Execute a command.
 
@@ -24,15 +35,16 @@ def main(default=None):
     """
     import sys
 
-    from xotl.tools.cli import HELP_NAME, Command
+    from xotl.tools.cli import _HELP_NAME as HELP_NAME
+    from xotl.tools.cli import Command
 
     args = sys.argv[1:]
     if args and not args[0].startswith("-"):
         cmd_name = args[0]
         args = args[1:]
     else:
-        cmd_name = default or Command.get_setting("default_command", None) or HELP_NAME
-    cmds = Command.registry
+        cmd_name = default or Command.__settings__.get("default_command") or HELP_NAME
+    cmds = Command._get_registry()
     cmd = cmds.get(cmd_name)
     if not cmd:
         print('Command "%s" not found!\n' % cmd_name)
