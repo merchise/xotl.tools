@@ -93,3 +93,8 @@
 
 - Deprecate `xotl.tools.string.cut_prefix`:func: and `~xotl.tools.string.cut_suffix`:func:.  Use
   `str.removeprefix`:meth: and `str.removesuffix`:meth: instead.
+
+- Deprecate `xotl.tools.bound.until`:func:, whose keyword dispatch can't be checked by static type
+  checkers.  Use the boundary definition matching its keyword directly:
+  `~xotl.tools.bound.timed`:func:, `~xotl.tools.bound.times`:func:, `~xotl.tools.bound.pred`:func:,
+  `~xotl.tools.bound.until_errors`:func:, or `~xotl.tools.bound.accumulated`:func:.
