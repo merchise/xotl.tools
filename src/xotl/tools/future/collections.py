@@ -302,12 +302,13 @@ class OpenDictMixin:
         # TODO: Improve this in order to obtain a full-mapping.  For example,
         # the corresponding attribute names for the keys ``'-x-y'`` and
         # ``'x-y'`` are the same, in that case only one will be returning.
-        from xotl.tools.keywords import suffix_kwd
+        from keyword import iskeyword
+
         from xotl.tools.string import slugify
         from xotl.tools.validators import is_valid_identifier
 
         res = key if is_valid_identifier(key) else slugify(key, "_")
-        return suffix_kwd(res)
+        return f"{res}_" if iskeyword(res) else res
 
 
 class SmartDictMixin:
