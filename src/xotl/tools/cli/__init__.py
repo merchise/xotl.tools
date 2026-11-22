@@ -9,10 +9,10 @@
 
 """Tools for Command-Line Interface (CLI) applications.
 
-.. warning:: Deprecated since 2.1.11
-
-.. deprecated:: 2.1.11 This module is completely deprecated.  Please use a
-   dedicated package like `click`_.
+.. deprecated:: 3.6.0
+   The entire package is deprecated, including `xotl.tools.cli.app`:mod: and
+   `xotl.tools.cli.tools`:mod:.  Use `Click`_ or `Typer`_ instead.  No removal
+   version is promised.  It was first announced as deprecated in 2.1.11.
 
 CLI is a mean of interaction with a computer program where the user (or
 client) issues commands to the program in the form of successive lines of text
@@ -27,24 +27,33 @@ Commands can be registered by:
 .. versionadded:: 1.4.1
 
 
-.. _click: https://click.palletsprojects.com/
+.. _Click: https://click.palletsprojects.com/
+.. _Typer: https://typer.tiangolo.com/
 
 """
 
 from abc import ABC, ABCMeta, abstractmethod
-from typing import Any
+from typing import TYPE_CHECKING, Any, Final
+from warnings import warn
 
 from typing_extensions import deprecated
 
-from xotl.tools.cli.tools import command_name, program_name
+from xotl.tools.cli.tools import _DEPRECATION_MESSAGE
+from xotl.tools.cli.tools import _command_name as command_name
+from xotl.tools.cli.tools import _program_name as program_name
 from xotl.tools.objects import classproperty
 
+# The module defines `Command` and `Help` on import; only subsequent API usage should warn.
+_INITIALIZING = True
 
-@deprecated("This is going to be removed")
+
+@deprecated(_DEPRECATION_MESSAGE, category=None)
 class CommandMeta(ABCMeta):
     """Meta-class for all commands."""
 
     def __new__(meta, name, bases, namespace):
+        if not _INITIALIZING:
+            warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
         cls = super(CommandMeta, meta).__new__(meta, name, bases, namespace)
         cls.__subcommands_registry__ = set()
         return cls
@@ -58,6 +67,7 @@ class CommandMeta(ABCMeta):
                   a sub-commands registry is implemented.
 
         """
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
         cls.__subcommands_registry__.add(subclass)
         res = super(CommandMeta, cls).register(subclass)
         if res is None:
@@ -79,7 +89,9 @@ class CommandMeta(ABCMeta):
             True
 
         """
-        from xotl.tools.cli.tools import hyphen_name
+        from xotl.tools.cli.tools import _hyphen_name as hyphen_name
+
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
 
         unset = object()
         names = ("command_cli_name", "__command_name__")
@@ -97,6 +109,7 @@ class CommandMeta(ABCMeta):
         return res
 
     def get_setting(cls, name, *default):
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
         aux = len(default)
         if aux < 2:
             unset = object()
@@ -111,6 +124,7 @@ class CommandMeta(ABCMeta):
             raise TypeError(msg.format(aux + 2))
 
     def set_setting(cls, name, value):
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
         cls.__settings__[name] = value
 
     def set_default_command(cls, cmd=None):
@@ -132,6 +146,7 @@ class CommandMeta(ABCMeta):
             >>> Command.set_default_command(Server)    # doctest: +SKIP
 
         """
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
         if cls is Command:
             if cmd is not None:
                 name = cmd if isinstance(cmd, str) else command_name(cmd)
@@ -142,10 +157,10 @@ class CommandMeta(ABCMeta):
                 name = command_name(cls)
             else:
                 raise ValueError("redundant command specification", cls, cmd)
-        Command.set_setting("default_command", name)
+        Command.__settings__["default_command"] = name
 
 
-@deprecated("This is going to be removed")
+@deprecated(_DEPRECATION_MESSAGE, category=None)
 class Command(ABC, metaclass=CommandMeta):
     """Base for all commands."""
 
@@ -163,6 +178,12 @@ class Command(ABC, metaclass=CommandMeta):
     @classproperty
     def registry(cls):
         """Obtain all registered commands."""
+        # The `classproperty` descriptor adds a frame between the caller and this getter.
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=3)
+        return Command._get_registry()
+
+    @staticmethod
+    def _get_registry():
         res = Command.__registry_cache__
         if not res:
             Command._settle_cache(Command)
@@ -212,13 +233,13 @@ class Command(ABC, metaclass=CommandMeta):
     @staticmethod
     def _check_help():
         """Check that correct help command is present."""
-        name = HELP_NAME
+        name = _HELP_NAME
         hlp = Command.__registry_cache__[name]
         if hlp is not Help and not getattr(hlp, "__overwrite__", False):
             Command.__registry_cache__[name] = Help
 
 
-@deprecated("This is going to be removed")
+@deprecated(_DEPRECATION_MESSAGE, category=None)
 class Help(Command):
     """Show all commands.
 
@@ -256,8 +277,9 @@ class Help(Command):
         return res
 
     def run(self, args=[]):  # noqa: B006
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
         print('The most commonly used "%s" commands are:' % program_name())
-        cmds = Command.registry
+        cmds = Command._get_registry()
         ordered = [(getattr(cmds[cmd], "__order__", 0), cmd) for cmd in cmds]
         ordered.sort()
         max_len = len(max(ordered, key=lambda x: len(x[1]))[1])
@@ -288,7 +310,21 @@ class Help(Command):
             return ""
 
 
-HELP_NAME = command_name(Help)
+_HELP_NAME = command_name(Help)
+
+if TYPE_CHECKING:
+    # Served by the module `__getattr__`, so that reading it warns.
+    HELP_NAME: Final[str] = _HELP_NAME
+
+_INITIALIZING = False
+
+
+def __getattr__(name):
+    # A module-level constant can't warn on access by itself.
+    if name == "HELP_NAME":
+        warn(_DEPRECATION_MESSAGE, DeprecationWarning, stacklevel=2)
+        return _HELP_NAME
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 __all__ = (

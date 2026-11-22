@@ -5,16 +5,29 @@
 
 .. versionadded:: 1.8.4
 
-This module extends the standard library's `csv`:mod:.  You may use it
-as a drop-in replacement in many cases.
+This module extends the standard library's `csv`:mod:.
 
-Avoid importing ``*`` from this module since could be different in Python 2.7
-and Python 3.3.
+.. data:: unix_dialect
 
-We added the following features.
-
-.. autoclass:: unix_dialect
-
-   Added only in Python 2 for compatibility purposes.
+   The standard `csv.unix_dialect`:class:, re-exported.
 
 .. autofunction:: parse
+
+
+Migration guidance
+------------------
+
+The entire module is deprecated since 3.6.0, without a promised removal version.  The standard
+`csv`:mod: module covers everything it offers.  `parse`:func: keeps its existing behavior, and
+emits a `DeprecationWarning`:class: when called.
+
+- Replace ``parse(data, ...)`` with ``list(csv.reader(data, ...))``, which takes the same
+  arguments.  Pass lines that are already text: unlike `parse`:func:, `csv.reader`:func: doesn't
+  convert each line with `str`:class:.
+
+- Replace ``unix_dialect`` with `csv.unix_dialect`:class:, and the undocumented ``reader`` and
+  ``DefaultDialect`` with `csv.reader`:func: and `csv.unix_dialect`:class:.
+
+- For richer needs, use a dedicated package, e.g. `pandas <https://pandas.pydata.org/>`_ or
+  `Polars <https://pola.rs/>`_ for tabular data, or `CleverCSV
+  <https://github.com/alan-turing-institute/CleverCSV>`_ for dialect detection of messy files.

@@ -14,9 +14,21 @@ r"""Utilities for command-line interface (CLI) applications.
 - `command_name`:func:\ : calculate command names using class names in lower
    case inserting a hyphen before each new capital letter.
 
+.. deprecated:: 3.6.0
+   This entire module is deprecated, as the whole `xotl.tools.cli`:mod:
+   package.  Give commands explicit names, or let `Click
+   <https://click.palletsprojects.com/>`_ or `Typer
+   <https://typer.tiangolo.com/>`_ derive hyphenated names from function names.
+   No removal version is promised.
+
 """
 
+from typing_extensions import deprecated
 
+_DEPRECATION_MESSAGE = "xotl.tools.cli is deprecated; use Click or Typer instead."
+
+
+@deprecated(_DEPRECATION_MESSAGE)
 def hyphen_name(name, join_numbers=True):
     """Convert a name to a hyphened slug.
 
@@ -36,6 +48,10 @@ def hyphen_name(name, join_numbers=True):
       True
 
     """
+    return _hyphen_name(name, join_numbers=join_numbers)
+
+
+def _hyphen_name(name, join_numbers=True):
     import re
 
     from xotl.tools.string import force_ascii
@@ -68,8 +84,13 @@ def hyphen_name(name, join_numbers=True):
     return "-".join(parts)
 
 
+@deprecated(_DEPRECATION_MESSAGE)
 def program_name():
     """Calculate the program name from "sys.argv[0]"."""
+    return _program_name()
+
+
+def _program_name():
     # TODO: Use 'argparse' standard (parser.prog)
     import sys
     from os.path import basename
@@ -77,6 +98,7 @@ def program_name():
     return basename(sys.argv[0])
 
 
+@deprecated(_DEPRECATION_MESSAGE)
 def command_name(cls):
     """Calculate a command name from given class.
 
@@ -115,6 +137,10 @@ def command_name(cls):
         TypeError: Attribute 'command_cli_name' must be a string.
 
     """
+    return _command_name(cls)
+
+
+def _command_name(cls):
     unset = object()
     names = ("command_cli_name", "__command_name__")
     i, res = 0, unset
@@ -126,7 +152,7 @@ def command_name(cls):
         elif not isinstance(res, str):
             raise TypeError("Attribute '{}' must be a string.".format(name))
     if res is unset:
-        res = hyphen_name(cls.__name__)
+        res = _hyphen_name(cls.__name__)
     return res
 
 
